@@ -1,0 +1,275 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>중1 국어 - 어근과 접사 복습 플래시 카드</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Noto Sans KR) -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Smooth 3D Card Flip */
+    .perspective-1500 {
+      perspective: 1500px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .transition-transform-700 {
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-indigo-100">
+
+  <!-- 상단 헤더 -->
+  <header class="bg-indigo-600 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="bg-white/10 p-2 rounded-xl">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-black tracking-tight">
+            중1 국어 <span class="text-indigo-200 text-sm font-normal">| 단어의 구성</span>
+          </h1>
+          <p class="text-xs text-indigo-100">수업 도입 5분 복습 - 어근과 접사</p>
+        </div>
+      </div>
+      <div class="text-xs bg-indigo-700 px-3 py-1.5 rounded-lg text-indigo-200 font-semibold">
+        복습 플래시 카드
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 플래시 카드 영역 -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 md:py-10 flex flex-col justify-center">
+
+    <section class="space-y-6">
+      <div class="text-center space-y-2">
+        <span class="inline-flex items-center gap-1.5 bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">
+          ✨ 오늘의 복습 단어
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">어근과 접사 분석하기</h2>
+        <p class="text-slate-500 text-xs sm:text-sm max-w-md mx-auto">
+          카드를 터치하거나 마우스로 클릭하여 뒷면의 결합 구조를 학생들과 함께 확인해 보세요.
+        </p>
+      </div>
+
+      <!-- 3D 뒤집기 카드 컨테이너 (고정 aspect 비율 대신 안정적인 높이 h-[340px] 적용) -->
+      <div class="flex justify-center items-center py-2">
+        <div class="w-full max-w-md h-[340px] sm:h-[360px] perspective-1500 cursor-pointer" onclick="flipCard()">
+          <div id="flashcard" class="w-full h-full position-relative preserve-3d transition-transform-700 shadow-xl hover:shadow-2xl rounded-[2rem] border border-slate-100">
+            
+            <!-- 카드 앞면 (Front) -->
+            <div class="absolute inset-0 w-full h-full backface-hidden bg-white rounded-[2rem] flex flex-col justify-between p-6 sm:p-8">
+              <div class="flex justify-between items-center text-slate-400">
+                <span class="text-xs font-bold tracking-wider text-indigo-500/80">단어 (FRONT)</span>
+                <span id="card-index-front" class="text-xs bg-slate-100 font-bold px-2 py-0.5 rounded-full text-slate-600">1 / 2</span>
+              </div>
+              
+              <div class="text-center my-auto">
+                <h3 id="card-word" class="text-5xl sm:text-6xl font-black text-indigo-950 tracking-tight select-none">돌다리</h3>
+              </div>
+
+              <div class="text-center text-slate-400 text-xs flex items-center justify-center gap-1">
+                <span>🔄</span> <span>터치하여 결합 구조 보기</span>
+              </div>
+            </div>
+
+            <!-- 카드 뒷면 (Back) -->
+            <div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-slate-900 text-white rounded-[2rem] flex flex-col justify-between p-5 sm:p-8 border-4 border-indigo-500/30">
+              <div class="flex justify-between items-center text-slate-400">
+                <span class="text-xs font-bold tracking-wider text-emerald-400">분석 (BACK)</span>
+                <span id="card-index-back" class="text-xs bg-slate-800 font-bold px-2 py-0.5 rounded-full text-slate-300">1 / 2</span>
+              </div>
+
+              <!-- 단어 형태학 분석 내용 (모바일에서도 안 잘리도록 여백 조절) -->
+              <div class="text-center my-auto space-y-4">
+                <div id="card-analysis" class="flex justify-center items-center space-x-2 sm:space-x-3 text-2xl sm:text-3xl font-bold">
+                  <!-- JS로 분석 노드들이 동적 삽입됩니다 -->
+                </div>
+                
+                <div class="inline-block px-3 py-1 rounded-full text-[11px] sm:text-xs font-black text-slate-900" id="card-type-badge">
+                  <!-- 결합 상태 배지 -->
+                </div>
+
+                <p id="card-desc" class="text-[13px] sm:text-sm text-slate-300 max-w-xs sm:max-w-sm mx-auto leading-relaxed">
+                  <!-- 상세 설명 코멘트 -->
+                </p>
+              </div>
+
+              <div class="text-center text-slate-500 text-xs">
+                🔄 다시 터치하면 앞면으로 돌아갑니다.
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 제어 컨트롤 패널 -->
+      <div class="flex justify-center items-center gap-3 max-w-md mx-auto">
+        <button onclick="prevCard(); event.stopPropagation();" class="flex-1 bg-white hover:bg-slate-100 active:scale-95 text-slate-700 border border-slate-200 py-3.5 rounded-2xl font-bold shadow-sm flex items-center justify-center gap-1 transition-all">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" /></svg>
+          <span>이전 단어</span>
+        </button>
+        <button onclick="flipCard(); event.stopPropagation();" class="px-6 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white py-3.5 rounded-2xl font-bold shadow-md flex items-center justify-center gap-1.5 transition-all">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 19l-1.921-1.912" /></svg>
+          <span>뒤집기</span>
+        </button>
+        <button onclick="nextCard(); event.stopPropagation();" class="flex-1 bg-white hover:bg-slate-100 active:scale-95 text-slate-700 border border-slate-200 py-3.5 rounded-2xl font-bold shadow-sm flex items-center justify-center gap-1 transition-all">
+          <span>다음 단어</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 하단 정보 -->
+  <footer class="bg-slate-100 border-t border-slate-200 py-6 text-center text-xs text-slate-400">
+    <div class="max-w-4xl mx-auto px-4 space-y-1">
+      <p class="font-semibold text-slate-500">🎓 중학교 1학년 국어 디딤돌 수업 보조 프로그램</p>
+      <p>스마트보드 터치 조작 및 스마트 기기 전용 단독 실행형 웹 앱</p>
+    </div>
+  </footer>
+
+  <script>
+    // --- 플래시 카드 데이터셋 및 상태 관리 ---
+    const flashcardsData = [
+      {
+        word: "돌다리",
+        parts: [
+          { text: "돌", type: "root", role: "어근" },
+          { text: "다리", type: "root", role: "어근" }
+        ],
+        badge: "어근 + 어근 결합",
+        badgeColor: "bg-amber-100 text-amber-800 border border-amber-200",
+        description: "실질적이고 구체적인 뜻을 가진 독립 단어 <strong>'돌(바위)'</strong>과 <strong>'다리(건널목)'</strong>라는 두 개의 어근이 만나 이루어진 형태입니다."
+      },
+      {
+        word: "풋사과",
+        parts: [
+          { text: "풋-", type: "affix", role: "접사(접두사)" },
+          { text: "사과", type: "root", role: "어근" }
+        ],
+        badge: "접사 + 어근 결합",
+        badgeColor: "bg-sky-100 text-sky-800 border border-sky-200",
+        description: "'처음 나온, 채 익지 않은' 뜻을 부가하는 접사 <strong>'풋-'</strong>이, 실질적인 의미 중심을 담당하는 어근 <strong>'사과'</strong> 앞에 결합한 단어입니다."
+      }
+    ];
+
+    let currentCardIndex = 0;
+    let isFlipped = false;
+
+    // 플래시 카드 화면 구성 함수
+    function renderCard() {
+      const card = flashcardsData[currentCardIndex];
+      
+      // 앞면 구성 요소들 대입
+      document.getElementById("card-word").innerText = card.word;
+      document.getElementById("card-index-front").innerText = `${currentCardIndex + 1} / ${flashcardsData.length}`;
+      document.getElementById("card-index-back").innerText = `${currentCardIndex + 1} / ${flashcardsData.length}`;
+      
+      // 뒷면 형태소 해부 분석 레이아웃 렌더링
+      const analysisContainer = document.getElementById("card-analysis");
+      analysisContainer.innerHTML = "";
+      
+      card.parts.forEach((part, idx) => {
+        const partWrapper = document.createElement("div");
+        partWrapper.className = "flex flex-col items-center bg-slate-800/80 border border-slate-700/60 rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3.5 min-w-[90px] sm:min-w-[100px] shadow-sm";
+        
+        const partText = document.createElement("span");
+        partText.className = `text-2xl sm:text-3xl font-black tracking-wide ${part.type === 'root' ? 'text-amber-400' : 'text-sky-400'}`;
+        partText.innerText = part.text;
+        
+        const partRole = document.createElement("span");
+        partRole.className = "text-[10px] sm:text-[11px] text-slate-400 mt-1 font-bold uppercase tracking-wider";
+        partRole.innerText = part.role;
+        
+        partWrapper.appendChild(partText);
+        partWrapper.appendChild(partRole);
+        analysisContainer.appendChild(partWrapper);
+        
+        // 연결 지시선 기호 (+) 추가
+        if (idx < card.parts.length - 1) {
+          const plusSymbol = document.createElement("span");
+          plusSymbol.className = "text-slate-500 font-extrabold text-xl sm:text-2xl self-center px-1 select-none";
+          plusSymbol.innerText = "+";
+          analysisContainer.appendChild(plusSymbol);
+        }
+      });
+
+      // 배지 갱신
+      const badge = document.getElementById("card-type-badge");
+      badge.className = `inline-block px-3.5 py-1 rounded-full text-xs font-black ${card.badgeColor}`;
+      badge.innerText = card.badge;
+
+      // 상세 설명 코멘트 교체
+      document.getElementById("card-desc").innerHTML = card.description;
+    }
+
+    // 카드 회전 동작 처리
+    function flipCard() {
+      const cardElement = document.getElementById("flashcard");
+      isFlipped = !isFlipped;
+      if (isFlipped) {
+        cardElement.classList.add("rotate-y-180");
+      } else {
+        cardElement.classList.remove("rotate-y-180");
+      }
+    }
+
+    // 다음 카드 전환
+    function nextCard() {
+      if (isFlipped) {
+        flipCard();
+        setTimeout(() => {
+          currentCardIndex = (currentCardIndex + 1) % flashcardsData.length;
+          renderCard();
+        }, 300);
+      } else {
+        currentCardIndex = (currentCardIndex + 1) % flashcardsData.length;
+        renderCard();
+      }
+    }
+
+    // 이전 카드 전환
+    function prevCard() {
+      if (isFlipped) {
+        flipCard();
+        setTimeout(() => {
+          currentCardIndex = (currentCardIndex - 1 + flashcardsData.length) % flashcardsData.length;
+          renderCard();
+        }, 300);
+      } else {
+        currentCardIndex = (currentCardIndex - 1 + flashcardsData.length) % flashcardsData.length;
+        renderCard();
+      }
+    }
+
+    // --- 앱 브라우저 로딩 시 최초 실행 ---
+    window.onload = function() {
+      renderCard();
+    };
+  </script>
+</body>
+</html>
+
+```
